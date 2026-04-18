@@ -1,10 +1,14 @@
 Rails.application.routes.draw do
-  resources :order_items
-  resources :orders
-  resources :inventory_transactions
-  resources :products
-  resources :accounts
-  resources :users
+  namespace :api do
+    namespace :v1 do
+      resources :order_items
+      resources :orders
+      resources :inventory_transactions
+      resources :products
+      resources :accounts
+      resources :users
+    end
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

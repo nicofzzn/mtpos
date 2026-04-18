@@ -1,4 +1,4 @@
-class InventoryTransactionsController < ApplicationController
+class Api::V1::InventoryTransactionsController < Api::V1::BaseController
   before_action :set_inventory_transaction, only: %i[ show update destroy ]
 
   # GET /inventory_transactions

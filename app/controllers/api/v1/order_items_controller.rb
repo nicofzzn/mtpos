@@ -1,4 +1,4 @@
-class OrderItemsController < ApplicationController
+class Api::V1::OrderItemsController < Api::V1::BaseController
   before_action :set_order_item, only: %i[ show update destroy ]
 
   # GET /order_items
