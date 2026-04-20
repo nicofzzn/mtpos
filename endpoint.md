@@ -17,6 +17,7 @@ These endpoints are the entry points for the system. Registration is split into 
 | **POST** | `/api/v1/auth/register` | **Public.** Creates a new Account and its first Admin user. | `{ "account_name": "...", "name": "...", "email": "...", "password": "..." }` |
 | **POST** | `/api/v1/auth/login` | **Public.** Authenticate user & return JWT. | `{ "email": "...", "password": "..." }` |
 | **GET** | `/api/v1/auth/me` | **Private.** Return current user and tenant details. | Uses JWT header. |
+| **POST** | `/api/v1/auth/refresh` | **Public.** Refersh token. | `{ "refresh_token": "..." }` |
 
 ---
 
@@ -30,7 +31,6 @@ Manage employees within your specific account. Only accessible by users with the
 | **POST** | `/api/v1/users` | Add a new staff member (e.g., a Cashier). | `{ "user": { "name": "...", "email": "...", "role": "cashier", "password": "..." } }` |
 | **DELETE** | `/api/v1/users/:id` | Remove a staff member's access. | |
 
-
 ---
 
 ## 3. Catalog (Products)
@@ -43,7 +43,7 @@ Manages the menu/items available for sale. Automatically scoped to the active te
 | **POST** | `/api/v1/products` | Create a new product. | `{ "product": { "name": "...", "price": 15000 } }` |
 | **GET** | `/api/v1/products/:id` | View a single product's details. | |
 | **PUT** | `/api/v1/products/:id` | Update price, name, or settings. | `{ "product": { "price": 18000 } }` |
-| **DELETE**| `/api/v1/products/:id` | Remove a product from the catalog. | |
+| **DELETE** | `/api/v1/products/:id` | Remove a product from the catalog. | |
 
 ---
 
