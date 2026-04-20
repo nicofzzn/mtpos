@@ -1,6 +1,6 @@
 # app/controllers/api/v1/base_controller.rb
 class Api::V1::BaseController < ApplicationController
-  # set_current_tenant_through_filter
+  set_current_tenant_through_filter
   before_action :authorize_request
 
   private
@@ -13,6 +13,8 @@ class Api::V1::BaseController < ApplicationController
 
     if decoded_token
       @current_user = User.find(decoded_token["user_id"])
+
+      set_current_tenant(@current_user.account)
     else
       render_error("Invalid Token", [], :unauthorized)
     end
