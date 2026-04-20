@@ -1,11 +1,22 @@
 # app/controllers/api/v1/base_controller.rb
 class Api::V1::BaseController < ApplicationController
   # set_current_tenant_through_filter
-  # before_action :authorize_request
-  #
-  # private
-  #
-  # def authorize_request
-  #   # ... your JWT decoding logic goes here ...
-  # end
+  before_action :authorize_request
+
+  private
+
+  def authorize_request
+    header = request.headers["Authorization"]
+    token = header.split(" ").last if header.present?
+
+    decoded_token = JsonWebToken.decode(token)
+
+    if decoded_token
+      @current_user = User.find(decoded_token["user_id"])
+    else
+      render_error("Invalid Token", [], :unauthorized)
+    end
+  rescue ActiveRecord::RecordNotFound
+    render_error("User not found", [], :unauthorized)
+  end
 end

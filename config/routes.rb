@@ -3,6 +3,8 @@ Rails.application.routes.draw do
     namespace :v1 do
       scope "auth" do
         post "register", to: "authentication#register"
+        post "login", to: "authentication#login"
+        get "me", to: "authentication#me"
       end
 
       resources :order_items
