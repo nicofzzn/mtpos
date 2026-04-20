@@ -2,8 +2,9 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       scope "auth" do
-        post "register", to: "authentication#register"
+        post "register", to: "registration#create"
         post "login", to: "authentication#login"
+        post "refresh_token", to: "refresh_tokens#create"
         get "me", to: "authentication#me"
       end
 

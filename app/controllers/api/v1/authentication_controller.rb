@@ -1,25 +1,15 @@
 class Api::V1::AuthenticationController < Api::V1::BaseController
-  skip_before_action :authorize_request, only: [ :login, :register ]
-
-  def register
-    registration_params = params.require(:registration).permit(:account_name, :subdomain, :name, :email, :password)
-
-    result = AccountRegistrationService.call(registration_params)
-
-    if result.success?
-      render_success({}, :created)
-    else
-      render_error("Account Registration Failed", result.error, :unprocessable_entity)
-    end
-  end
+  skip_before_action :authorize_request, only: [ :login ]
 
   def login
     user = User.find_by(email: params[:email])
 
     if user && user.authenticate(params[:password])
-      token = JsonWebToken.encode(user_id: user.id)
+      access_token = JsonWebToken.encode({ user_id: user.id })
 
-      render_success({ token: token })
+      refresh_token = RefreshToken.create!(user: user, token: SecureRandom.uuid, expires_at: 7.days.from_now)
+
+      render_success({ access_token: access_token, refresh_token: refresh_token.token })
     else
       render_error("Invalid Credentials", [], :unauthorized)
     end
