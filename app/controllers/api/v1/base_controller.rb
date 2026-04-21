@@ -5,6 +5,10 @@ class Api::V1::BaseController < ApplicationController
 
   private
 
+  def current_user
+    @current_user
+  end
+
   def authorize_request
     header = request.headers["Authorization"]
     token = header.split(" ").last if header.present?

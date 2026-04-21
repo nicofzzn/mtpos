@@ -5,32 +5,26 @@ class Api::V1::ProductsController < Api::V1::BaseController
   def index
     @products = Product.all
 
-    render json: @products
+    render_success({ products: @products })
   end
 
   # GET /products/1
   def show
-    render json: @product
+    render_success({ product: @product })
   end
 
   # POST /products
   def create
-    @product = Product.new(product_params)
+    result = ProductCreationService.call(product_params, current_user)
 
-    if @product.save
-      render json: @product, status: :created, location: @product
-    else
-      render json: @product.errors, status: :unprocessable_content
-    end
+    render_success(result.data, :created)
   end
 
   # PATCH/PUT /products/1
   def update
-    if @product.update(product_params)
-      render json: @product
-    else
-      render json: @product.errors, status: :unprocessable_content
-    end
+    @product.update!(product_params)
+
+    render_success({ product: @product })
   end
 
   # DELETE /products/1
@@ -46,6 +40,6 @@ class Api::V1::ProductsController < Api::V1::BaseController
 
     # Only allow a list of trusted parameters through.
     def product_params
-      params.fetch(:product, {})
+      params.expect(product: [ :name, :sku, :price, :track_inventory, :initial_stock ])
     end
 end

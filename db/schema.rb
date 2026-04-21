@@ -26,8 +26,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_20_083240) do
     t.datetime "created_at", null: false
     t.string "notes"
     t.bigint "product_id", null: false
-    t.integer "quantity"
-    t.string "transaction_type"
+    t.integer "quantity", default: 0, null: false
+    t.integer "transaction_type", default: 0, null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id"
     t.index ["account_id"], name: "index_inventory_transactions_on_account_id"

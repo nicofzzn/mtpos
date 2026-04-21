@@ -2,6 +2,7 @@ class ApplicationController < ActionController::API
   rescue_from StandardError, with: :render_internal_server_error
   rescue_from ActiveRecord::RecordInvalid, with: :render_validation_error
   rescue_from ActionController::ParameterMissing, with: :render_parameter_missing
+  rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
 
   private
 
@@ -16,7 +17,7 @@ class ApplicationController < ActionController::API
     error_payload = {
       message: message
     }
-    error_payload[:details] = details unless details.empty?
+    error_payload[:details] = details if details.present?
 
     render json: { error: error_payload }, status: status
   end
@@ -32,7 +33,12 @@ class ApplicationController < ActionController::API
   def render_parameter_missing(exception)
     # exception.param returns the name of the missing key (e.g., :product)
     # exception.message returns "param is missing or the value is empty: product"
-    render_error("Missing Parameter", exception.param, exception.message, :bad_request)
+
+    render_error("Missing Parameter", exception.message, :bad_request)
+  end
+
+  def render_not_found(exception)
+    render_error("Record Not Found", exception.message, :not_found)
   end
 
   def render_internal_server_error(exception)
