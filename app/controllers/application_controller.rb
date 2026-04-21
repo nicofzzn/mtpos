@@ -1,7 +1,7 @@
 class ApplicationController < ActionController::API
-  rescue_from ActionController::ParameterMissing, with: :render_parameter_missing
-  rescue_from ActiveRecord::RecordInvalid, with: :render_validation_error
   rescue_from StandardError, with: :render_internal_server_error
+  rescue_from ActiveRecord::RecordInvalid, with: :render_validation_error
+  rescue_from ActionController::ParameterMissing, with: :render_parameter_missing
 
   private
 

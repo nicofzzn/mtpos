@@ -29,6 +29,7 @@ Manage employees within your specific account. Only accessible by users with the
 | :--- | :--- | :--- | :--- |
 | **GET** | `/api/v1/users` | List all staff members in the account. | |
 | **POST** | `/api/v1/users` | Add a new staff member (e.g., a Cashier). | `{ "user": { "name": "...", "email": "...", "role": "cashier", "password": "..." } }` |
+| **PUT** | `/api/v1/users/:id` | Update staff member (e.g., a Cashier). | `{ "user": { "name": "...", "email": "...", "role": "cashier", "password": "..." } }` |
 | **DELETE** | `/api/v1/users/:id` | Remove a staff member's access. | |
 
 ---
