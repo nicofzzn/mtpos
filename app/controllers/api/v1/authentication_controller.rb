@@ -24,6 +24,6 @@ class Api::V1::AuthenticationController < Api::V1::BaseController
   end
 
   def me
-    render_success({ user: @current_user.as_json(except: :password_digest) })
+    render_success({ user: @current_user })
   end
 end

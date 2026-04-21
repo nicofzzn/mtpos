@@ -5,32 +5,26 @@ class Api::V1::UsersController < Api::V1::BaseController
   def index
     @users = User.all
 
-    render json: @users
+    render_success({ users: @users })
   end
 
   # GET /users/1
   def show
-    render json: @user
+    render_success({ user: @user })
   end
 
   # POST /users
   def create
-    @user = User.new(user_params)
+    @user = User.create!(**user_params, role: "cashier")
 
-    if @user.save
-      render json: @user, status: :created, location: @user
-    else
-      render json: @user.errors, status: :unprocessable_content
-    end
+    render_success({ user: @user }, :created)
   end
 
   # PATCH/PUT /users/1
   def update
-    if @user.update(user_params)
-      render json: @user
-    else
-      render json: @user.errors, status: :unprocessable_content
-    end
+    @user.update!(user_params)
+
+    render_success({ user: @user })
   end
 
   # DELETE /users/1
@@ -46,6 +40,6 @@ class Api::V1::UsersController < Api::V1::BaseController
 
     # Only allow a list of trusted parameters through.
     def user_params
-      params.expect(user: [ :name ])
+      params.expect(user: [ :name, :email, :password, :password_confirmation ])
     end
 end

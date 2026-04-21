@@ -6,4 +6,8 @@ class User < ApplicationRecord
 
   validates :name, :email, :role, presence: true
   validates :email, uniqueness: true
+
+  def as_json(options = {})
+    super(options.merge(except: :password_digest))
+  end
 end
