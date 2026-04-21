@@ -4,6 +4,7 @@ Rails.application.routes.draw do
       scope "auth" do
         post "register", to: "registration#create"
         post "login", to: "authentication#login"
+        post "logout", to: "authentication#logout"
         post "refresh_token", to: "refresh_tokens#create"
         get "me", to: "authentication#me"
       end
