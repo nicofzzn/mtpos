@@ -1,5 +1,5 @@
 class Api::V1::AuthenticationController < Api::V1::BaseController
-  skip_before_action :authorize_request, only: [ :login ]
+  skip_before_action :authorize_request, only: [ :login, :logout ]
 
   def login
     user = User.find_by(email: params[:email])
@@ -13,6 +13,14 @@ class Api::V1::AuthenticationController < Api::V1::BaseController
     else
       render_error("Invalid Credentials", [], :unauthorized)
     end
+  end
+
+  def logout
+    refresh_token = RefreshToken.find_by(token: params[:refresh_token])
+
+    refresh_token&.destroy
+
+    render_success({ message: "Logged out successfully." })
   end
 
   def me

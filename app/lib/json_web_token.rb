@@ -4,7 +4,7 @@ class JsonWebToken
   ISSUER = "pos_api".freeze
   AUDIENCE = "pos_client".freeze
 
-  def self.encode(payload, exp = 5.minutes.from_now)
+  def self.encode(payload, exp = 15.minutes.from_now)
     payload[:exp] = exp.to_i
     payload[:iat] = Time.now.to_i
     payload[:iss] = ISSUER
