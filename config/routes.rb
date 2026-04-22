@@ -11,7 +11,7 @@ Rails.application.routes.draw do
 
       resources :order_items
       resources :orders
-      resources :inventory_transactions
+      resources :inventory_transactions, only: [ :index ]
       resources :products
       resources :accounts
       resources :users

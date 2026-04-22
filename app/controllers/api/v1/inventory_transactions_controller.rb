@@ -1,51 +1,39 @@
 class Api::V1::InventoryTransactionsController < Api::V1::BaseController
-  before_action :set_inventory_transaction, only: %i[ show update destroy ]
-
   # GET /inventory_transactions
   def index
-    @inventory_transactions = InventoryTransaction.all
+    transactions = InventoryTransaction.includes(:product, :user).order(created_at: :desc)
 
-    render json: @inventory_transactions
-  end
-
-  # GET /inventory_transactions/1
-  def show
-    render json: @inventory_transaction
-  end
-
-  # POST /inventory_transactions
-  def create
-    @inventory_transaction = InventoryTransaction.new(inventory_transaction_params)
-
-    if @inventory_transaction.save
-      render json: @inventory_transaction, status: :created, location: @inventory_transaction
-    else
-      render json: @inventory_transaction.errors, status: :unprocessable_content
+    # Filter by product (optional)
+    if params[:product_id].present?
+      transactions = transactions.where(product_id: params[:product_id])
     end
-  end
 
-  # PATCH/PUT /inventory_transactions/1
-  def update
-    if @inventory_transaction.update(inventory_transaction_params)
-      render json: @inventory_transaction
-    else
-      render json: @inventory_transaction.errors, status: :unprocessable_content
+    # Filter by transaction type (optional)
+    if params[:transaction_type].present?
+      transactions = transactions.where(transaction_type: params[:transaction_type])
     end
-  end
 
-  # DELETE /inventory_transactions/1
-  def destroy
-    @inventory_transaction.destroy!
+    render_success({ inventory_transactions: format_transaction(transactions) })
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_inventory_transaction
-      @inventory_transaction = InventoryTransaction.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def inventory_transaction_params
-      params.fetch(:inventory_transaction, {})
+  def format_transaction(transactions)
+    transactions.map do |tx|
+      {
+        id: tx.id,
+        transaction_type: tx.transaction_type,
+        quantity: tx.quantity,
+        notes: tx.notes,
+        product: {
+          id: tx.product.id,
+          name: tx.product.name
+        },
+        user: {
+          id: tx.user.id,
+          name: tx.user.name
+        }
+      }
     end
+  end
 end
