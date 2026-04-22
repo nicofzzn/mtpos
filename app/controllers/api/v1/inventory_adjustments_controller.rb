@@ -6,7 +6,7 @@ class Api::V1::InventoryAdjustmentsController < Api::V1::BaseController
     begin
       actual_count = Integer(safe_params[:actual_count])
     rescue ArgumentError, TypeError
-      return render_error("Invalid data", [ { field: "actual_count", message: "must be a number" } ], :unprocessable_entity)
+      return render_error("Validation Failed", [ { field: "actual_count", message: "must be a number" } ], :unprocessable_entity)
     end
 
     # If the system has 12 and actual count is 10, the difference is 2.

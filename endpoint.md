@@ -54,8 +54,9 @@ Tracks all stock movements (sales, restocks, spoilage) rather than mutating stoc
 
 | Method | Endpoint | Description | Payload / Notes |
 | :--- | :--- | :--- | :--- |
-| **GET** | `/api/v1/inventory` | View history of stock movements. | Supports query params: `?type=restock`, `?product_id=5` |
-| **POST** | `/api/v1/inventory` | Manual stock adjustment. | `{ "product_id": 5, "quantity": 50, "transaction_type": "restock" }` |
+| **GET** | `/api/v1/inventory_transactions` | View history of stock movements. | Supports query params: `?type=restock`, `?product_id=5` |
+| **POST** | `/api/v1/inventory_adjustments` | Manual stock adjustment. | `{ "product_id": 5, "actual_count": 50, "notes": "..." }` |
+| **POST** | `/api/v1/restocks` | Restock product. | `{ "product_id": 5, "quantity": 50, "notes": "..." }` |
 
 ---
 
