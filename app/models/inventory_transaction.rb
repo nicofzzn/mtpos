@@ -8,8 +8,7 @@ class InventoryTransaction < ApplicationRecord
     :initial_stock,   # Creating the product for the first time
     :restock,         # Buying more from a supplier
     :sale,            # Customer bought an item (usually a negative quantity)
-    :adjustment,      # Manual fix (e.g., you counted 10 but system says 11)
-    :damage           # Item broke or expired
+    :adjustment      # Manual fix (e.g., you counted 10 but system says 11)
   ]
 
   validates :transaction_type, :quantity, presence: true

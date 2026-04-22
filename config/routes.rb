@@ -12,6 +12,7 @@ Rails.application.routes.draw do
       resources :order_items
       resources :orders
       resources :inventory_transactions, only: [ :index ]
+      resources :inventory_adjustments, only: [ :create ]
       resources :products
       resources :accounts
       resources :users
