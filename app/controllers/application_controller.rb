@@ -4,6 +4,11 @@ class ApplicationController < ActionController::API
   rescue_from ActionController::ParameterMissing, with: :render_parameter_missing
   rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
 
+
+  def route_not_found
+    render_error("route_not_found", "The requested endpoint does not exist.", [], :not_found)
+  end
+
   private
 
   def render_success(data, status = :ok, meta = {})
