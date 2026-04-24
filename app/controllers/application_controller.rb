@@ -44,7 +44,7 @@ class ApplicationController < ActionController::API
   end
 
   def render_not_found(exception)
-    render_error("record_not_found", "Record Not Found", exception.message, :not_found)
+    render_error("record_not_found", exception.message, [], :not_found)
   end
 
   def render_internal_server_error(exception)
