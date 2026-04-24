@@ -9,9 +9,17 @@ class ProcessOrderService < ApplicationService
         receipt_number: SecureRandom.uuid
       )
 
-      params[:items].each do |item|
+      params[:items].each_with_index do |item, index|
         product = Product.lock.find(item[:product_id])
-        quantity = Integer(item[:quantity])
+
+        begin
+          quantity = Integer(item[:quantity])
+        rescue ArgumentError, TypeError
+          return Result.new(success?: false, errors: [ {
+            field: "items[#{index}].quantity",
+            message: "must be a number"
+          } ])
+        end
 
         subtotal = product.price * quantity
         order.total_amount += subtotal
@@ -37,9 +45,12 @@ class ProcessOrderService < ApplicationService
 
       Result.new(success?: true, data: order)
     rescue ActiveRecord::RecordInvalid => e
-      Result.new(success?: false, error: format_errors(e.record))
+      Result.new(success?: false, errors: format_errors(e.record))
     rescue ActiveRecord::RecordNotFound => e
-      Result.new(success?: false, error: e.message)
+      Result.new(success?: false, errors: [ {
+        field: "products",
+        message: e.message
+      } ])
     end
   end
 end

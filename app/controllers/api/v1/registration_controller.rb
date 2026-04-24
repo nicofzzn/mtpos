@@ -9,7 +9,7 @@ class Api::V1::RegistrationController < Api::V1::BaseController
     if result.success?
       render_success({}, :created)
     else
-      render_error("Account Registration Failed", result.error, :unprocessable_entity)
+      render_error("registration_error", "Account Registration Failed", result.errors, :unprocessable_entity)
     end
   end
 end

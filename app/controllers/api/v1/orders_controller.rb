@@ -22,7 +22,7 @@ class Api::V1::OrdersController < Api::V1::BaseController
     if result.success?
       render_success({ order: result.data }, :created)
     else
-      render_error("Order Processing Failed", result.error, :unprocessable_entity)
+      render_error("order_error", "Order Processing Failed", result.errors, :unprocessable_entity)
     end
   end
 end

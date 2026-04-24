@@ -19,7 +19,7 @@ class Api::V1::RefreshTokensController < ApplicationController
         render_success({ access_token: new_access_token, refresh_token: new_refresh_token.token })
       end
     else
-      render_error("Your session has expired. Please log in again.", [], :unauthorized)
+      render_error("refresh_token_error", "Your session has expired. Please log in again.", [], :unauthorized)
     end
   end
 end

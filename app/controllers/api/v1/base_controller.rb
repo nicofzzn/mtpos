@@ -20,9 +20,9 @@ class Api::V1::BaseController < ApplicationController
 
       set_current_tenant(@current_user.account)
     else
-      render_error("Invalid Token", [], :unauthorized)
+      render_error("unauthrorized", "Invalid Token", [], :unauthorized)
     end
   rescue ActiveRecord::RecordNotFound
-    render_error("User not found", [], :unauthorized)
+    render_error("unauthorized", "User not found", [], :unauthorized)
   end
 end

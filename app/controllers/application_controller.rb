@@ -13,8 +13,9 @@ class ApplicationController < ActionController::API
     render json: response, status: status
   end
 
-  def render_error(message, details = [], status = :bad_request)
+  def render_error(code, message, details = [], status = :bad_request)
     error_payload = {
+      code: code,
       message: message
     }
     error_payload[:details] = details if details.present?
@@ -27,18 +28,18 @@ class ApplicationController < ActionController::API
       { field: error.attribute, message: error.message }
     end
 
-    render_error("Validation Failed", structured_errors, :unprocessable_entity)
+    render_error("validation_error", "Validation Failed", structured_errors, :unprocessable_entity)
   end
 
   def render_parameter_missing(exception)
     # exception.param returns the name of the missing key (e.g., :product)
     # exception.message returns "param is missing or the value is empty: product"
 
-    render_error("Missing Parameter", exception.message, :bad_request)
+    render_error("invalid_parameter", "Invalid Parameter", exception.message, :bad_request)
   end
 
   def render_not_found(exception)
-    render_error("Record Not Found", exception.message, :not_found)
+    render_error("record_not_found", "Record Not Found", exception.message, :not_found)
   end
 
   def render_internal_server_error(exception)
@@ -50,6 +51,6 @@ class ApplicationController < ActionController::API
     # Sentry.capture_exception(exception)
 
     # 2. Return a clean JSON response to the React frontend
-    render_error("Something went wrong on our end. Our engineering team has been notified.", [], :internal_server_error)
+    render_error("internal_server_error", "Something went wrong on our end. Our engineering team has been notified.", [], :internal_server_error)
   end
 end

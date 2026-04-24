@@ -11,7 +11,7 @@ class Api::V1::AuthenticationController < Api::V1::BaseController
 
       render_success({ access_token: access_token, refresh_token: refresh_token.token })
     else
-      render_error("Invalid Credentials", [], :unauthorized)
+      render_error("unauthenticated", "Invalid Email or Password", [], :unauthorized)
     end
   end
 

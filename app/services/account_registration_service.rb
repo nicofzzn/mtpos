@@ -13,6 +13,6 @@ class AccountRegistrationService < ApplicationService
       Result.new(success?: true, data: { account: account, user: user })
     end
   rescue ActiveRecord::RecordInvalid => e
-    Result.new(success?: false, error: format_errors(e.record))
+    Result.new(success?: false, errors: format_errors(e.record))
   end
 end
