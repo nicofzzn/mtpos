@@ -9,8 +9,7 @@ Rails.application.routes.draw do
         get "me", to: "authentication#me"
       end
 
-      resources :order_items
-      resources :orders
+      resources :orders, only: [ :index, :create, :show ]
       resources :inventory_transactions, only: [ :index ]
       resources :inventory_adjustments, only: [ :create ]
       resources :restocks, only: [ :create ]
