@@ -1,6 +1,9 @@
 class Api::V1::InventoryTransactionsController < Api::V1::BaseController
   # GET /inventory_transactions
   def index
+    page = params.fetch(:page, 1)
+    per_page = params.fetch(:per_page, 20)
+
     transactions = InventoryTransaction.includes(:product, :user).order(created_at: :desc)
 
     # Filter by product (optional)
@@ -13,7 +16,16 @@ class Api::V1::InventoryTransactionsController < Api::V1::BaseController
       transactions = transactions.where(transaction_type: params[:transaction_type])
     end
 
-    render_success({ inventory_transactions: format_transaction(transactions) })
+    @transactions = transactions.page(page).per(per_page)
+
+    pagination_meta = {
+      current_page: page,
+      per_page: per_page,
+      total_pages: @transactions.total_pages,
+      total_count: @transactions.total_count
+    }
+
+    render_success({ inventory_transactions: format_transaction(@transactions), meta: pagination_meta })
   end
 
   private

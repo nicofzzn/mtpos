@@ -54,3 +54,5 @@ gem "acts_as_tenant"
 gem "jwt", "~> 3.1"
 
 gem "faker", "~> 3.8"
+
+gem "kaminari", "~> 1.2"

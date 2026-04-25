@@ -1,9 +1,19 @@
 class Api::V1::OrdersController < Api::V1::BaseController
   # GET /orders
   def index
-    orders = Order.all
+    page = params.fetch(:page, 1)
+    per_page = params.fetch(:per_page, 20)
 
-    render_success({ orders: orders })
+    @orders = Order.order(created_at: :desc).page(page).per(per_page)
+
+    pagination_meta = {
+      current_page: page,
+      per_page: per_page,
+      total_pages: @orders.total_pages,
+      total_count: @orders.total_count
+    }
+
+    render_success({ orders: @orders, meta: pagination_meta })
   end
 
   # GET /orders/1
