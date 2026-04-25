@@ -39,7 +39,7 @@ class Api::V1::ProductsController < Api::V1::BaseController
 
   # PATCH/PUT /products/1
   def update
-    @product.update!(product_params)
+    @product.update!(price: product_params[:price])
 
     render_success({ product: @product })
   end
