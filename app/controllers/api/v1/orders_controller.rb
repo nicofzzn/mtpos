@@ -19,8 +19,12 @@ class Api::V1::OrdersController < Api::V1::BaseController
   # GET /orders/1
   def show
     order = Order.find(params.expect(:id))
+    items = order.order_items.includes(:product)
 
-    render_success({ order: order })
+    render_success({ order: {
+      **order.as_json,
+      items: items.map { |item| { product: item.product.as_json(only: [ :id, :name, :sku ]), quantity: item.quantity, subtotal: item.subtotal, unit_price: item.unit_price } }
+    } })
   end
 
   # POST /orders
