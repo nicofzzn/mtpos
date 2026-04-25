@@ -7,6 +7,8 @@ class Product < ApplicationRecord
   validates :sku, uniqueness: true
   validates :current_stock, numericality: { greater_than_or_equal_to: 0 }
 
+  scope :active, -> { where(active: true) }
+
   def update_stock_cache!
     self.update!(current_stock: inventory_transactions.sum(:quantity))
   end
