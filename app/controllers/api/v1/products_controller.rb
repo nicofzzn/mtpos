@@ -6,16 +6,23 @@ class Api::V1::ProductsController < Api::V1::BaseController
     page = params.fetch(:page, 1)
     per_page = params.fetch(:per_page, 20)
 
-    @products = Product.order(created_at: :desc).page(page).per(per_page)
+    products = Product.order(created_at: :desc)
+
+    if params[:active].present?
+      is_active = ActiveModel::Type::Boolean.new.cast(params[:active])
+      products = is_active ? products.active : products.inactive
+    end
+
+    products = products.page(page).per(per_page)
 
     pagination_meta = {
       current_page: page,
       per_page: per_page,
-      total_pages: @products.total_pages,
-      total_count: @products.total_count
+      total_pages: products.total_pages,
+      total_count: products.total_count
     }
 
-    render_success({ products: @products, meta: pagination_meta })
+    render_success({ products: products, meta: pagination_meta })
   end
 
   # GET /products/1

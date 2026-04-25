@@ -8,6 +8,7 @@ class Product < ApplicationRecord
   validates :current_stock, numericality: { greater_than_or_equal_to: 0 }
 
   scope :active, -> { where(active: true) }
+  scope :inactive, -> { where(active: false) }
 
   def update_stock_cache!
     self.update!(current_stock: inventory_transactions.sum(:quantity))
