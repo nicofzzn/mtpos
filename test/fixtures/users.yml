@@ -1,7 +1,15 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
+  name: User One
+  email: one@example.com
+  role: admin
+  password_digest: < BCrypt::Password.create('password') %>
+  account: one
 
 two:
-  name: MyString
+  name: User Two
+  email: two@example.com
+  role: admin
+  password_digest: < BCrypt::Password.create('password') %>
+  account: two
