@@ -31,7 +31,7 @@ class Api::V1::BaseController < ApplicationController
     decoded_token = JsonWebToken.decode(token)
 
     if decoded_token
-      @current_user = User.find(decoded_token["user_id"])
+      @current_user = current_tenant.users.find(decoded_token["user_id"])
     else
       render_error("unauthrorized", "Invalid Token", [], :unauthorized)
     end
