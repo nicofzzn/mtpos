@@ -9,6 +9,11 @@ import tailwindcss from '@tailwindcss/vite'
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [devtools(), tailwindcss(), tanstackStart(), viteReact()],
+  server: {
+    host: 'lvh.me',
+    port: 3001,
+    allowedHosts: ['.lvh.me']
+  }
 })
 
 export default config
