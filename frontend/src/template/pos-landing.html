@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SwiftPOS — Point of Sale Made Simple</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --surface: #f4faf8;
+    --surface2: #e6f5f0;
+    --border: rgba(0,0,0,0.08);
+    --accent: #1D9E75;
+    --accent-dark: #0F6E56;
+    --accent-light: #e1f5ee;
+    --accent2: #0F6E56;
+    --text: #0f1f1a;
+    --muted: #6b7c78;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--text);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-dot {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent); color: #ffffff !important;
+    padding: 9px 22px; border-radius: 6px;
+    font-weight: 500; font-size: 14px !important;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-accent-circle {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,158,117,0.1) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-accent-circle2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,158,117,0.07) 0%, transparent 70%);
+    bottom: 0; left: -80px;
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(29,158,117,0.1);
+    border: 1px solid rgba(29,158,117,0.25);
+    color: var(--accent);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 28px;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 800px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 18px; color: var(--muted); font-weight: 300;
+    max-width: 500px; line-height: 1.7;
+    margin-bottom: 44px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 16px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #ffffff;
+    padding: 14px 28px; border-radius: 8px;
+    font-family: var(--font-body); font-weight: 500; font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); background: var(--accent-dark); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--muted); font-size: 15px; text-decoration: none;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--text); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 72px;
+    border-top: 1px solid var(--border); padding-top: 40px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-val {
+    font-family: var(--font-display); font-size: 32px; font-weight: 800;
+    color: var(--text); letter-spacing: -0.02em;
+  }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 100px 48px; }
+  .section-tag {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
+    margin-bottom: 16px; max-width: 600px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--muted); max-width: 480px; line-height: 1.7;
+  }
+
+  /* ── ROLES ── */
+  .roles {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    margin-top: 56px;
+  }
+  .role-card {
+    background: var(--surface); padding: 40px;
+    position: relative; overflow: hidden;
+    transition: background 0.2s;
+  }
+  .role-card:first-child { border-radius: 12px 0 0 12px; }
+  .role-card:last-child { border-radius: 0 12px 12px 0; }
+  .role-card:hover { background: var(--surface2); }
+  .role-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 20px;
+  }
+  .role-icon.admin { background: rgba(29,158,117,0.12); }
+  .role-icon.cashier { background: rgba(15,110,86,0.1); }
+  .role-title {
+    font-family: var(--font-display); font-size: 24px; font-weight: 700;
+    margin-bottom: 12px; letter-spacing: -0.02em;
+  }
+  .role-desc { font-size: 14px; color: var(--muted); margin-bottom: 24px; line-height: 1.7; }
+  .role-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .role-features li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: #2d4a42;
+  }
+  .check {
+    width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+  .check.green { background: rgba(29,158,117,0.15); color: var(--accent); }
+  .check.lime { background: rgba(15,110,86,0.12); color: var(--accent-dark); }
+  .role-corner {
+    position: absolute; top: 0; right: 0;
+    font-family: var(--font-display); font-size: 80px; font-weight: 800;
+    opacity: 0.05; line-height: 1; color: var(--accent);
+    pointer-events: none; user-select: none;
+  }
+
+  /* ── FEATURES ── */
+  .features-bg { background: var(--surface); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    margin-top: 56px;
+  }
+  .feat {
+    background: var(--surface); padding: 32px 28px;
+    transition: background 0.2s;
+  }
+  .feat:hover { background: var(--surface2); }
+  .feat-icon {
+    font-size: 28px; margin-bottom: 16px; display: block;
+  }
+  .feat-title {
+    font-family: var(--font-display); font-size: 17px; font-weight: 700;
+    margin-bottom: 8px; letter-spacing: -0.01em;
+  }
+  .feat-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* ── HOW IT WORKS ── */
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    margin-top: 56px; position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 12%; right: 12%; height: 1px;
+    background: var(--border);
+    z-index: 0;
+  }
+  .step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 20px; font-weight: 800;
+    color: var(--accent); margin: 0 auto 20px;
+  }
+  .step-title {
+    font-family: var(--font-display); font-size: 16px; font-weight: 700;
+    margin-bottom: 8px; letter-spacing: -0.01em;
+  }
+  .step-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ── PRICING ── */
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin-top: 56px;
+  }
+  .price-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 32px 28px;
+    transition: border-color 0.2s;
+  }
+  .price-card:hover { border-color: rgba(255,255,255,0.15); }
+  .price-card.featured {
+    background: var(--accent); border-color: var(--accent);
+    color: #ffffff;
+  }
+  .price-plan {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 20px;
+  }
+  .price-card.featured .price-plan { color: rgba(255,255,255,0.7); }
+  .price-val {
+    font-family: var(--font-display); font-size: 44px; font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1; margin-bottom: 4px;
+  }
+  .price-period { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .price-card.featured .price-period { color: rgba(255,255,255,0.65); }
+  .price-divider {
+    height: 1px; background: var(--border); margin: 24px 0;
+  }
+  .price-card.featured .price-divider { background: rgba(255,255,255,0.2); }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .price-features li { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .price-card.featured .price-features li { color: #ffffff; }
+  .price-features li span { color: var(--accent); font-size: 12px; }
+  .price-card.featured .price-features li span { color: rgba(255,255,255,0.7); }
+  .price-btn {
+    display: block; text-align: center; margin-top: 28px;
+    padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: opacity 0.2s, transform 0.15s;
+  }
+  .price-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+  .price-btn-outline {
+    border: 1px solid var(--border); color: var(--text);
+    background: transparent;
+  }
+  .price-btn-dark {
+    background: #ffffff; color: var(--accent);
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--surface);
+    text-align: center;
+    padding: 100px 48px;
+    position: relative; overflow: hidden;
+  }
+  .cta-bg-ring {
+    position: absolute;
+    width: 600px; height: 600px; border-radius: 50%;
+    border: 1px solid rgba(29,158,117,0.12);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+  .cta-bg-ring2 {
+    position: absolute;
+    width: 900px; height: 900px; border-radius: 50%;
+    border: 1px solid rgba(29,158,117,0.06);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+  .cta-section .section-title { margin: 0 auto 16px; }
+  .cta-section .section-sub { margin: 0 auto 36px; }
+  .cta-actions { display: flex; gap: 14px; justify-content: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-size: 13px; color: var(--muted); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section, .hero { padding-left: 24px; padding-right: 24px; }
+    .hero h1 { font-size: 44px; }
+    .roles { grid-template-columns: 1fr; }
+    .role-card:first-child { border-radius: 12px 12px 0 0; }
+    .role-card:last-child { border-radius: 0 0 12px 12px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .steps::before { display: none; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .cta-actions { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-dot"></span>SwiftPOS
+  </a>
+  <div class="nav-links">
+    <a href="#roles">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#cta" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-accent-circle"></div>
+  <div class="hero-accent-circle2"></div>
+
+  <div class="hero-tag">
+    <span class="hero-tag-dot"></span> Point of Sale System
+  </div>
+
+  <h1>Run your store.<br /><em>Effortlessly.</em></h1>
+
+  <p class="hero-sub">
+    SwiftPOS gives your team everything they need — from taking orders at the counter to tracking every sale and managing stock — all in one clean, fast interface.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#cta" class="btn-primary">
+      Start free trial
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#roles" class="btn-secondary">
+      See features
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 9l5 4 5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="stat-val">2 roles</div>
+      <div class="stat-label">Admin & Cashier</div>
+    </div>
+    <div>
+      <div class="stat-val">Real-time</div>
+      <div class="stat-label">Stock updates</div>
+    </div>
+    <div>
+      <div class="stat-val">Fast</div>
+      <div class="stat-label">Order processing</div>
+    </div>
+    <div>
+      <div class="stat-val">Simple</div>
+      <div class="stat-label">No training needed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section id="roles">
+  <div class="section-tag">User roles</div>
+  <h2 class="section-title reveal">Built for every person on your team.</h2>
+  <p class="section-sub reveal">Two distinct roles, each with the exact tools they need — nothing more, nothing less.</p>
+
+  <div class="roles reveal">
+    <div class="role-card">
+      <div class="role-corner">A</div>
+      <div class="role-icon admin">⚙️</div>
+      <div class="role-title">Admin</div>
+      <p class="role-desc">Full visibility and control. Manage your entire operation from a single dashboard.</p>
+      <ul class="role-features">
+        <li><span class="check lime">✓</span> Sales overview & revenue reports</li>
+        <li><span class="check lime">✓</span> Add & manage products</li>
+        <li><span class="check lime">✓</span> Stock management with alerts</li>
+        <li><span class="check lime">✓</span> Transaction history & insights</li>
+        <li><span class="check lime">✓</span> Team management</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-corner">C</div>
+      <div class="role-icon cashier">🧾</div>
+      <div class="role-title">Cashier</div>
+      <p class="role-desc">A clean, distraction-free interface focused on speed at the counter.</p>
+      <ul class="role-features">
+        <li><span class="check green">✓</span> Create & manage orders fast</li>
+        <li><span class="check green">✓</span> Browse products by category</li>
+        <li><span class="check green">✓</span> Adjust quantities in real-time</li>
+        <li><span class="check green">✓</span> Automatic tax calculation</li>
+        <li><span class="check green">✓</span> Process payment in one tap</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-bg">
+  <div class="section-tag">Everything included</div>
+  <h2 class="section-title reveal">All the tools. Zero complexity.</h2>
+  <p class="section-sub reveal">Every feature you need to run a modern retail or F&B operation — built in from day one.</p>
+
+  <div class="features-grid reveal">
+    <div class="feat">
+      <span class="feat-icon">📊</span>
+      <div class="feat-title">Sales dashboard</div>
+      <p class="feat-desc">Daily and monthly revenue, top-selling products, and transaction history at a glance.</p>
+    </div>
+    <div class="feat">
+      <span class="feat-icon">📦</span>
+      <div class="feat-title">Product catalog</div>
+      <p class="feat-desc">Add products with categories, prices, and icons. Organize your menu exactly how you want.</p>
+    </div>
+    <div class="feat">
+      <span class="feat-icon">🔔</span>
+      <div class="feat-title">Stock alerts</div>
+      <p class="feat-desc">Get notified when items run low. Update stock with +/− controls in seconds.</p>
+    </div>
+    <div class="feat">
+      <span class="feat-icon">🧾</span>
+      <div class="feat-title">Fast checkout</div>
+      <p class="feat-desc">Tap to add items, adjust quantities, and process payment — all in under 10 seconds.</p>
+    </div>
+    <div class="feat">
+      <span class="feat-icon">💰</span>
+      <div class="feat-title">Tax calculation</div>
+      <p class="feat-desc">Automatic tax applied per order. Configure your rate once, never worry about it again.</p>
+    </div>
+    <div class="feat">
+      <span class="feat-icon">🔐</span>
+      <div class="feat-title">Role-based access</div>
+      <p class="feat-desc">Cashiers only see what they need. Admins get full control. Permissions enforced automatically.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-tag">How it works</div>
+  <h2 class="section-title reveal">Up and running in minutes.</h2>
+  <p class="section-sub reveal">No complicated setup. Just sign in and start selling.</p>
+
+  <div class="steps reveal">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Create your account</div>
+      <p class="step-desc">Sign up as admin and set up your store profile in under 2 minutes.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">Add your products</div>
+      <p class="step-desc">Enter your product catalog — names, prices, categories, and stock levels.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Invite your team</div>
+      <p class="step-desc">Add cashiers to your workspace. They get a focused view, you stay in control.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Start selling</div>
+      <p class="step-desc">Open orders, process payments, and watch your sales data update in real time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background: var(--surface);">    <div class="section-tag">Pricing</div>
+  <h2 class="section-title reveal">Simple, honest pricing.</h2>
+  <p class="section-sub reveal">No hidden fees. Cancel anytime.</p>
+
+  <div class="pricing-grid reveal">
+    <div class="price-card">
+      <div class="price-plan">Starter</div>
+      <div class="price-val">Free</div>
+      <div class="price-period">forever</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><span>✓</span> 1 cashier account</li>
+        <li><span>✓</span> Up to 50 products</li>
+        <li><span>✓</span> Basic sales report</li>
+        <li><span>✓</span> Stock management</li>
+      </ul>
+      <a href="#cta" class="price-btn price-btn-outline">Get started free</a>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-plan">Pro</div>
+      <div class="price-val">Rp 149K</div>
+      <div class="price-period">per month</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><span>✓</span> Unlimited cashiers</li>
+        <li><span>✓</span> Unlimited products</li>
+        <li><span>✓</span> Full analytics dashboard</li>
+        <li><span>✓</span> Low stock alerts</li>
+        <li><span>✓</span> Export reports</li>
+      </ul>
+      <a href="#cta" class="price-btn price-btn-dark">Start Pro trial</a>
+    </div>
+
+    <div class="price-card">
+      <div class="price-plan">Business</div>
+      <div class="price-val">Custom</div>
+      <div class="price-period">contact us</div>
+      <div class="price-divider"></div>
+      <ul class="price-features">
+        <li><span>✓</span> Multi-branch support</li>
+        <li><span>✓</span> API access</li>
+        <li><span>✓</span> Dedicated support</li>
+        <li><span>✓</span> Custom integrations</li>
+        <li><span>✓</span> SLA guarantee</li>
+      </ul>
+      <a href="#cta" class="price-btn price-btn-outline">Talk to sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-bg-ring"></div>
+  <div class="cta-bg-ring2"></div>
+  <div class="section-tag reveal" style="display:inline-block">Get started today</div>
+  <h2 class="section-title reveal">Ready to simplify your store?</h2>
+  <p class="section-sub reveal">Join hundreds of stores already using SwiftPOS to sell smarter every day.</p>
+  <div class="cta-actions reveal">
+    <a href="#" class="btn-primary">
+      Start free trial
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#" class="btn-secondary" style="color: var(--muted);">Contact sales →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">
+    <span class="logo-dot"></span>SwiftPOS
+  </a>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Support</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 SwiftPOS. All rights reserved.</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (i * 0.08) + 's';
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
