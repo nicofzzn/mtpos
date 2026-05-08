@@ -1,16 +1,12 @@
+import { TanStackDevtools } from "@tanstack/react-devtools"
 import {
+	createRootRouteWithContext,
 	HeadContent,
 	Scripts,
-	createRootRouteWithContext,
 } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
-import { TanStackDevtools } from "@tanstack/react-devtools"
-import Footer from "../components/Footer"
-import Header from "../components/Header"
-
-import StoreDevtools from "../lib/demo-store-devtools"
-
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools"
+import StoreDevtools from "../lib/demo-store-devtools"
 
 import appCss from "../styles.css?url"
 
@@ -40,11 +36,11 @@ export const Route = createRootRouteWithContext()({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="en">
+		<html lang='en'>
 			<head>
 				<HeadContent />
 			</head>
-			<body className="">
+			<body className=''>
 				{children}
 				<TanStackDevtools
 					config={{
