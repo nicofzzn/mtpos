@@ -15,6 +15,7 @@ import {
 	TableHeader,
 	TableRow,
 } from '#/components/ui/table'
+import { numberToCurrency } from '#/lib/formatter'
 import type { Product } from '#/types/models'
 
 export const Route = createFileRoute('/_authenticated/products')({
@@ -32,7 +33,7 @@ const columns = [
 	}),
 	columnHelper.accessor('price', {
 		header: 'Price',
-		cell: (info) => `$${info.getValue().toFixed(2)}`,
+		cell: (info) => numberToCurrency.format(info.getValue()),
 	}),
 	columnHelper.accessor('current_stock', {
 		header: 'Stock',
@@ -61,7 +62,7 @@ const defaultData: Product[] = [
 		active: true,
 		current_stock: 150,
 		name: 'Espresso Shot',
-		price: 3.5,
+		price: 35000,
 		sku: 'BEV-001',
 		track_inventory: true,
 		created_at: 1,
@@ -73,44 +74,8 @@ const defaultData: Product[] = [
 		active: true,
 		current_stock: 200,
 		name: 'Cappuccino',
-		price: 4.5,
+		price: 45000,
 		sku: 'BEV-002',
-		track_inventory: true,
-		created_at: 1,
-		updated_at: 1,
-	},
-	{
-		id: 3,
-		account_id: 1,
-		active: true,
-		current_stock: 80,
-		name: 'Blueberry Muffin',
-		price: 3.0,
-		sku: 'FOD-001',
-		track_inventory: true,
-		created_at: 1,
-		updated_at: 1,
-	},
-	{
-		id: 4,
-		account_id: 1,
-		active: false,
-		current_stock: 0,
-		name: 'Cold Brew',
-		price: 5.0,
-		sku: 'BEV-003',
-		track_inventory: true,
-		created_at: 1,
-		updated_at: 1,
-	},
-	{
-		id: 5,
-		account_id: 1,
-		active: true,
-		current_stock: 300,
-		name: 'Croissant',
-		price: 3.75,
-		sku: 'FOD-002',
 		track_inventory: true,
 		created_at: 1,
 		updated_at: 1,
@@ -124,6 +89,9 @@ function RouteComponent() {
 		data,
 		columns,
 		getCoreRowModel: getCoreRowModel(),
+		filterFns: {
+			fuzzy: () => false,
+		},
 	})
 
 	return (
