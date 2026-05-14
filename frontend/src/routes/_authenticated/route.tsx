@@ -1,5 +1,5 @@
-import Header from '#/components/Header'
 import { createFileRoute, Outlet } from '@tanstack/react-router'
+import Header from '#/components/Header'
 
 export const Route = createFileRoute('/_authenticated')({
 	component: RouteComponent,
@@ -7,9 +7,9 @@ export const Route = createFileRoute('/_authenticated')({
 
 function RouteComponent() {
 	return (
-		<>
+		<div className='bg-base-200'>
 			<Header />
 			<Outlet />
-		</>
+		</div>
 	)
 }
