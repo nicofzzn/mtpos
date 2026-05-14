@@ -16,10 +16,10 @@ export default function Header() {
 						to='/dashboard'
 						className='py-1 px-2 bg-base-100 border rounded border-neutral-400 hover:brightness-110'
 					>
-						Sales
+						Dashboard
 					</Link>
 					<Link
-						to='/dashboard'
+						to='/products'
 						className='py-1 px-2 bg-base-100 border rounded border-neutral-400 hover:brightness-110'
 					>
 						Products

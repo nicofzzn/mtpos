@@ -9,7 +9,9 @@ function RouteComponent() {
 	return (
 		<div className='bg-base-200'>
 			<Header />
-			<Outlet />
+			<div className='p-3 md:p-5'>
+				<Outlet />
+			</div>
 		</div>
 	)
 }

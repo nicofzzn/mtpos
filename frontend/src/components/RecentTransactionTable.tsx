@@ -20,7 +20,7 @@ interface Props {
 
 export default function RecentTransactionTable({ transactions }: Props) {
 	return (
-		<div className='text-neutral border border-neutral-300 rounded-(--radius-box) p-4'>
+		<div className='text-neutral border bg-base-100 border-neutral-300 rounded-(--radius-box) p-4'>
 			<div className='flex items-center gap-1 text-sm mb-3 font-semibold'>
 				<HistoryIcon size='18' className='text-sm' />
 				Recent Transactions
