@@ -13,3 +13,17 @@ export interface Product extends BaseRecord {
 	sku: string
 	track_inventory: boolean
 }
+
+export interface StockTransaction extends BaseRecord {
+	transaction_type: string
+	quantity: number
+	notes: string
+	product: {
+		id: number
+		name: string
+	}
+	user: {
+		id: number
+		name: string
+	}
+}

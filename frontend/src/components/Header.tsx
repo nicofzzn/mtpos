@@ -1,5 +1,4 @@
-import { Link } from '@tanstack/react-router'
-import ThemeToggle from './ThemeToggle'
+import HeaderLink from './HeaderLink'
 
 export default function Header() {
 	return (
@@ -12,30 +11,10 @@ export default function Header() {
 					</div>
 				</div>
 				<div className='flex gap-1 items-center justify-between'>
-					<Link
-						to='/dashboard'
-						className='py-1 px-2 bg-base-100 border rounded border-neutral-400 hover:brightness-110'
-					>
-						Dashboard
-					</Link>
-					<Link
-						to='/products'
-						className='py-1 px-2 bg-base-100 border rounded border-neutral-400 hover:brightness-110'
-					>
-						Products
-					</Link>
-					<Link
-						to='/dashboard'
-						className='py-1 px-2 bg-base-100 border rounded border-neutral-400 hover:brightness-110'
-					>
-						Stocks
-					</Link>
-					<Link
-						to='/login'
-						className='py-1 px-2 bg-base-100 border rounded border-neutral-400 hover:brightness-110'
-					>
-						Logout
-					</Link>
+					<HeaderLink to='/dashboard'>Dashboard</HeaderLink>
+					<HeaderLink to='/products'>Products</HeaderLink>
+					<HeaderLink to='/stocks'>Stocks</HeaderLink>
+					<HeaderLink to='/login'>Logout</HeaderLink>
 				</div>
 			</div>
 		</header>
