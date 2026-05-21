@@ -53,6 +53,11 @@ const columns = [
 				</span>
 			),
 	}),
+	columnHelper.display({
+		id: 'actions',
+		header: () => <div className='text-center'>Action</div>,
+		cell: (props) => <div className='w-full text-center'>btn</div>,
+	}),
 ]
 
 const defaultData: Product[] = [
