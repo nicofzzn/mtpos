@@ -26,7 +26,7 @@ body {
   --color-secondary-content: oklch(28% 0.109 3.907);
   --color-accent: oklch(71% 0.194 13.428);
   --color-accent-content: oklch(27% 0.105 12.094);
-  --color-neutral: oklch(37% 0.044 257.287);
+  --color-neutral: oklch(37% 0 0);
   --color-neutral-content: oklch(98% 0.001 106.423);
   --color-info: oklch(60% 0.126 221.723);
   --color-info-content: oklch(98% 0.019 200.873);
@@ -42,6 +42,7 @@ body {
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
+  --border-color: var(--color-neutral-400);
   --depth: 0;
   --noise: 0;
 }

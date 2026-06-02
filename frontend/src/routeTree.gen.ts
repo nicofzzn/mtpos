@@ -11,15 +11,17 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as PublicRouteRouteImport } from './routes/_public/route'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as PrivateRouteRouteImport } from './routes/_private/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
 import { Route as DemoTableRouteImport } from './routes/demo/table'
 import { Route as DemoStoreRouteImport } from './routes/demo/store'
 import { Route as PublicLoginRouteImport } from './routes/_public/login'
-import { Route as AuthenticatedStocksRouteImport } from './routes/_authenticated/stocks'
-import { Route as AuthenticatedProductsRouteImport } from './routes/_authenticated/products'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as PrivateStocksRouteImport } from './routes/_private/stocks'
+import { Route as PrivateProductsRouteImport } from './routes/_private/products'
+import { Route as PrivateOrderHistoryRouteImport } from './routes/_private/order-history'
+import { Route as PrivateOrderRouteImport } from './routes/_private/order'
+import { Route as PrivateDashboardRouteImport } from './routes/_private/dashboard'
 import { Route as DemoFormSimpleRouteImport } from './routes/demo/form.simple'
 import { Route as DemoFormAddressRouteImport } from './routes/demo/form.address'
 
@@ -32,8 +34,8 @@ const PublicRouteRoute = PublicRouteRouteImport.update({
   id: '/_public',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const PrivateRouteRoute = PrivateRouteRouteImport.update({
+  id: '/_private',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -61,20 +63,30 @@ const PublicLoginRoute = PublicLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => PublicRouteRoute,
 } as any)
-const AuthenticatedStocksRoute = AuthenticatedStocksRouteImport.update({
+const PrivateStocksRoute = PrivateStocksRouteImport.update({
   id: '/stocks',
   path: '/stocks',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => PrivateRouteRoute,
 } as any)
-const AuthenticatedProductsRoute = AuthenticatedProductsRouteImport.update({
+const PrivateProductsRoute = PrivateProductsRouteImport.update({
   id: '/products',
   path: '/products',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => PrivateRouteRoute,
 } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+const PrivateOrderHistoryRoute = PrivateOrderHistoryRouteImport.update({
+  id: '/order-history',
+  path: '/order-history',
+  getParentRoute: () => PrivateRouteRoute,
+} as any)
+const PrivateOrderRoute = PrivateOrderRouteImport.update({
+  id: '/order',
+  path: '/order',
+  getParentRoute: () => PrivateRouteRoute,
+} as any)
+const PrivateDashboardRoute = PrivateDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => PrivateRouteRoute,
 } as any)
 const DemoFormSimpleRoute = DemoFormSimpleRouteImport.update({
   id: '/demo/form/simple',
@@ -90,9 +102,11 @@ const DemoFormAddressRoute = DemoFormAddressRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/dashboard': typeof AuthenticatedDashboardRoute
-  '/products': typeof AuthenticatedProductsRoute
-  '/stocks': typeof AuthenticatedStocksRoute
+  '/dashboard': typeof PrivateDashboardRoute
+  '/order': typeof PrivateOrderRoute
+  '/order-history': typeof PrivateOrderHistoryRoute
+  '/products': typeof PrivateProductsRoute
+  '/stocks': typeof PrivateStocksRoute
   '/login': typeof PublicLoginRoute
   '/demo/store': typeof DemoStoreRoute
   '/demo/table': typeof DemoTableRoute
@@ -103,9 +117,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/dashboard': typeof AuthenticatedDashboardRoute
-  '/products': typeof AuthenticatedProductsRoute
-  '/stocks': typeof AuthenticatedStocksRoute
+  '/dashboard': typeof PrivateDashboardRoute
+  '/order': typeof PrivateOrderRoute
+  '/order-history': typeof PrivateOrderHistoryRoute
+  '/products': typeof PrivateProductsRoute
+  '/stocks': typeof PrivateStocksRoute
   '/login': typeof PublicLoginRoute
   '/demo/store': typeof DemoStoreRoute
   '/demo/table': typeof DemoTableRoute
@@ -116,12 +132,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/_private': typeof PrivateRouteRouteWithChildren
   '/_public': typeof PublicRouteRouteWithChildren
   '/about': typeof AboutRoute
-  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
-  '/_authenticated/products': typeof AuthenticatedProductsRoute
-  '/_authenticated/stocks': typeof AuthenticatedStocksRoute
+  '/_private/dashboard': typeof PrivateDashboardRoute
+  '/_private/order': typeof PrivateOrderRoute
+  '/_private/order-history': typeof PrivateOrderHistoryRoute
+  '/_private/products': typeof PrivateProductsRoute
+  '/_private/stocks': typeof PrivateStocksRoute
   '/_public/login': typeof PublicLoginRoute
   '/demo/store': typeof DemoStoreRoute
   '/demo/table': typeof DemoTableRoute
@@ -135,6 +153,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/dashboard'
+    | '/order'
+    | '/order-history'
     | '/products'
     | '/stocks'
     | '/login'
@@ -148,6 +168,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/dashboard'
+    | '/order'
+    | '/order-history'
     | '/products'
     | '/stocks'
     | '/login'
@@ -159,12 +181,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
+    | '/_private'
     | '/_public'
     | '/about'
-    | '/_authenticated/dashboard'
-    | '/_authenticated/products'
-    | '/_authenticated/stocks'
+    | '/_private/dashboard'
+    | '/_private/order'
+    | '/_private/order-history'
+    | '/_private/products'
+    | '/_private/stocks'
     | '/_public/login'
     | '/demo/store'
     | '/demo/table'
@@ -175,7 +199,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  PrivateRouteRoute: typeof PrivateRouteRouteWithChildren
   PublicRouteRoute: typeof PublicRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   DemoStoreRoute: typeof DemoStoreRoute
@@ -201,11 +225,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated': {
-      id: '/_authenticated'
+    '/_private': {
+      id: '/_private'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      preLoaderRoute: typeof PrivateRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -243,26 +267,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicLoginRouteImport
       parentRoute: typeof PublicRouteRoute
     }
-    '/_authenticated/stocks': {
-      id: '/_authenticated/stocks'
+    '/_private/stocks': {
+      id: '/_private/stocks'
       path: '/stocks'
       fullPath: '/stocks'
-      preLoaderRoute: typeof AuthenticatedStocksRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof PrivateStocksRouteImport
+      parentRoute: typeof PrivateRouteRoute
     }
-    '/_authenticated/products': {
-      id: '/_authenticated/products'
+    '/_private/products': {
+      id: '/_private/products'
       path: '/products'
       fullPath: '/products'
-      preLoaderRoute: typeof AuthenticatedProductsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof PrivateProductsRouteImport
+      parentRoute: typeof PrivateRouteRoute
     }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
+    '/_private/order-history': {
+      id: '/_private/order-history'
+      path: '/order-history'
+      fullPath: '/order-history'
+      preLoaderRoute: typeof PrivateOrderHistoryRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/order': {
+      id: '/_private/order'
+      path: '/order'
+      fullPath: '/order'
+      preLoaderRoute: typeof PrivateOrderRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/dashboard': {
+      id: '/_private/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof PrivateDashboardRouteImport
+      parentRoute: typeof PrivateRouteRoute
     }
     '/demo/form/simple': {
       id: '/demo/form/simple'
@@ -281,20 +319,25 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
-  AuthenticatedProductsRoute: typeof AuthenticatedProductsRoute
-  AuthenticatedStocksRoute: typeof AuthenticatedStocksRoute
+interface PrivateRouteRouteChildren {
+  PrivateDashboardRoute: typeof PrivateDashboardRoute
+  PrivateOrderRoute: typeof PrivateOrderRoute
+  PrivateOrderHistoryRoute: typeof PrivateOrderHistoryRoute
+  PrivateProductsRoute: typeof PrivateProductsRoute
+  PrivateStocksRoute: typeof PrivateStocksRoute
 }
 
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
-  AuthenticatedProductsRoute: AuthenticatedProductsRoute,
-  AuthenticatedStocksRoute: AuthenticatedStocksRoute,
+const PrivateRouteRouteChildren: PrivateRouteRouteChildren = {
+  PrivateDashboardRoute: PrivateDashboardRoute,
+  PrivateOrderRoute: PrivateOrderRoute,
+  PrivateOrderHistoryRoute: PrivateOrderHistoryRoute,
+  PrivateProductsRoute: PrivateProductsRoute,
+  PrivateStocksRoute: PrivateStocksRoute,
 }
 
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+const PrivateRouteRouteWithChildren = PrivateRouteRoute._addFileChildren(
+  PrivateRouteRouteChildren,
+)
 
 interface PublicRouteRouteChildren {
   PublicLoginRoute: typeof PublicLoginRoute
@@ -310,7 +353,7 @@ const PublicRouteRouteWithChildren = PublicRouteRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  PrivateRouteRoute: PrivateRouteRouteWithChildren,
   PublicRouteRoute: PublicRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   DemoStoreRoute: DemoStoreRoute,

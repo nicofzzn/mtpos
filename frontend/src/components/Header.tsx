@@ -12,6 +12,8 @@ export default function Header() {
 				</div>
 				<div className='flex gap-1 items-center justify-between'>
 					<HeaderLink to='/dashboard'>Dashboard</HeaderLink>
+					<HeaderLink to='/order'>Order</HeaderLink>
+					<HeaderLink to='/order-history'>Order History</HeaderLink>
 					<HeaderLink to='/products'>Products</HeaderLink>
 					<HeaderLink to='/stocks'>Stocks</HeaderLink>
 					<HeaderLink to='/login'>Logout</HeaderLink>

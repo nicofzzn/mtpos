@@ -40,7 +40,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 			<head>
 				<HeadContent />
 			</head>
-			<body className=''>
+			<body className='min-h-screen'>
 				{children}
 				<TanStackDevtools
 					config={{

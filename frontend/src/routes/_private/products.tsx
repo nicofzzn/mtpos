@@ -15,58 +15,82 @@ import {
 	TableHeader,
 	TableRow,
 } from '#/components/ui/table'
-import type { StockTransaction } from '#/types/models'
+import { numberToCurrency } from '#/lib/formatter'
+import type { Product } from '#/types/models'
 
-const columnHelper = createColumnHelper<StockTransaction>()
-
-const columns = [
-	columnHelper.accessor('created_at', {
-		header: 'Timestamp',
-	}),
-	columnHelper.accessor('transaction_type', {
-		header: 'Type',
-	}),
-	columnHelper.accessor('quantity', {
-		header: 'Quantity',
-	}),
-	columnHelper.accessor('product.name', {
-		header: 'Product',
-	}),
-	columnHelper.accessor('user.name', {
-		header: 'User',
-	}),
-	columnHelper.accessor('notes', {
-		header: 'Notes',
-	}),
-]
-
-const defaultData: StockTransaction[] = [
-	{
-		id: 1,
-		transaction_type: 'sales',
-		quantity: -1,
-		notes: 'Sold 1 unit',
-		product: {
-			id: 20,
-			name: 'Americano',
-		},
-		user: {
-			id: 2,
-			name: 'Arthur Callahan',
-		},
-		created_at: 1,
-		updated_at: 2,
-	},
-]
-
-export const Route = createFileRoute('/_authenticated/stocks')({
+export const Route = createFileRoute('/_private/products')({
 	component: RouteComponent,
 })
 
-function RouteComponent() {
-	const [data] = useState<StockTransaction[]>(defaultData)
+const columnHelper = createColumnHelper<Product>()
 
-	const table = useReactTable<StockTransaction>({
+const columns = [
+	columnHelper.accessor('name', {
+		header: 'Name',
+	}),
+	columnHelper.accessor('sku', {
+		header: 'SKU',
+	}),
+	columnHelper.accessor('price', {
+		header: 'Price',
+		cell: (info) => numberToCurrency.format(info.getValue()),
+	}),
+	columnHelper.accessor('current_stock', {
+		header: 'Stock',
+	}),
+	columnHelper.accessor('active', {
+		header: 'Status',
+		cell: (info) =>
+			info.getValue() ? (
+				<span className='flex items-center gap-1 text-green-600'>
+					<CheckIcon size='14' />
+					Active
+				</span>
+			) : (
+				<span className='flex items-center gap-1 text-neutral-500'>
+					<XIcon size='14' />
+					Inactive
+				</span>
+			),
+	}),
+	columnHelper.display({
+		id: 'actions',
+		header: () => <div className='text-center'>Action</div>,
+		cell: (props) => <div className='w-full text-center'>btn</div>,
+	}),
+]
+
+const defaultData: Product[] = [
+	{
+		id: 1,
+		account_id: 1,
+		active: true,
+		current_stock: 150,
+		name: 'Espresso Shot',
+		price: 35000,
+		sku: 'BEV-001',
+		track_inventory: true,
+		created_at: 1,
+		updated_at: 1,
+	},
+	{
+		id: 2,
+		account_id: 1,
+		active: true,
+		current_stock: 200,
+		name: 'Cappuccino',
+		price: 45000,
+		sku: 'BEV-002',
+		track_inventory: true,
+		created_at: 1,
+		updated_at: 1,
+	},
+]
+
+function RouteComponent() {
+	const [data] = useState<Product[]>(defaultData)
+
+	const table = useReactTable<Product>({
 		data,
 		columns,
 		getCoreRowModel: getCoreRowModel(),
@@ -80,7 +104,11 @@ function RouteComponent() {
 			<div className='flex items-center justify-between text-sm mb-3'>
 				<div className='flex items-center gap-1 font-semibold'>
 					<BoxIcon size='18' className='text-sm' />
-					Stock Management
+					Products list
+				</div>
+				<div className='flex items-center border border-neutral-300 rounded-(--radius-box) p-2 hover:brightness-75 hover:cursor-pointer'>
+					<PlusIcon size='18' className='text-sm' />
+					Add product
 				</div>
 			</div>
 

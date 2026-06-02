@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import RecentTransactionTable from '#/components/RecentTransactionTable'
 import TodaysRevenueCard from '#/components/TodaysRevenueCard'
 
-export const Route = createFileRoute('/_authenticated/dashboard')({
+export const Route = createFileRoute('/_private/dashboard')({
 	component: RouteComponent,
 })
 
